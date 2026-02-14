@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's My Bushhhuuu Papa....❤️</title>
+
+<style>
+body {
+    margin:0;
+    overflow:hidden;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a0026, #330033, #660033);
+    color:#c65368;
+    text-align:center;
+}
+
+/* Slides */
+.slide {
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    transition:opacity 1s;
+}
+
+.slide.active {
+    opacity:1;
+}
+
+.slide img {
+    width:260px;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0 10px 40px rgba(255,0,100,0.4);
+    transition: transform 0.5s ease;
+}
+
+.slide img:hover {
+    transform: scale(1.05);
+}
+
+/* Play Button */
+#playBtn {
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* Hearts */
+.heart {
+    position:absolute;
+    bottom:-20px;
+    color:red;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity:1; }
+    100% { transform: translateY(-100vh); opacity:0; }
+}
+
+/* Fireworks canvas */
+canvas {
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<button id="playBtn">Play Music 🎵</button>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slide active">
+    <h1 class="typewriter">HAPPY VALENTINE's DAY BANGARAM ❤️</h1>
+    <img src="photo5.jpg">
+</div>
+
+
+<div class="slide">
+    <h1 class="typewriter">I could say this is first best photo we got <br>
+         asal ee photo lo manam entha bauntamu idk.<br>
+          Baa iam soo sorry i might be blaberring some shit while making chages this code. ❤️❤️❤️❤️</h1>
+    <img src="photo1.jpg">
+</div>
+
+<div class="slide">
+    <h1 class="typewriter">Every moment with you is soo magical, ee heart guthu undha??<br>
+         Actually it was a not that hard kani emo papa ki chinna reminder laagaa pettina ✨✨✨✨</h1>
+    <img src="photo2.jpg">
+</div>
+
+<div class="slide">
+    <h1 class="typewriter">This day I wanted so badly to get photos with you,<br>
+         and that was the first day to post you properly  💍</h1>
+    <img src="photo3.jpg">
+</div>
+
+<div class="slide">
+    <h1 class="typewriter">No matter what happens, I just want you to know that <br>
+        I will LOVE YOU SOO MUCHH..... and will be with you forever<br>
+        Emo chinnaga try chesina if anything goes wrong sorry....  ❤️❤️❤️❤️</h1>
+    <img src="photo4.jpg">
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+/* AUTO SLIDE */
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function nextSlide() {
+    slides[current].classList.remove("active");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+}
+setInterval(nextSlide, 25000);
+
+/* PLAY BUTTON FULL FIX */
+const music = document.getElementById("bgMusic");
+const playBtn = document.getElementById("playBtn");
+
+playBtn.addEventListener("click", function () {
+
+    if (music.paused) {
+        music.play()
+        .then(() => {
+            playBtn.innerText = "Pause Music ⏸";
+        })
+        .catch(error => {
+            console.log("Error playing audio:", error);
+            alert("Click again to allow music.");
+        });
+    } else {
+        music.pause();
+        playBtn.innerText = "Play Music 🎵";
+    }
+
+});
+
+/* TYPEWRITER EFFECT (supports <br>) */
+document.querySelectorAll(".typewriter").forEach(el=>{
+    let text = el.innerHTML;
+    el.innerHTML = "";
+
+    let i = 0;
+
+    function type(){
+        if(i < text.length){
+
+            // If we detect a <br> tag, add it fully at once
+            if(text.substring(i, i+4) === "<br>"){
+                el.innerHTML += "<br>";
+                i += 4;
+            } else {
+                el.innerHTML += text.charAt(i);
+                i++;
+            }
+
+            setTimeout(type, 15000 / text.length);
+        }
+    }
+
+    type();
+});
+
+
+
+/* FLOATING HEARTS */
+function createHeart(){
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*20+20+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,500);
+
+/* SIMPLE FIREWORKS */
+let canvas=document.getElementById("fireworks");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function firework(){
+    let x=Math.random()*canvas.width;
+    let y=Math.random()*canvas.height/2;
+    for(let i=0;i<50;i++){
+        ctx.beginPath();
+        ctx.arc(x,y,2,0,Math.PI*2);
+        ctx.fillStyle="white";
+        ctx.fill();
+    }
+}
+setInterval(firework,2000);
+</script>
+
+</body>
+</html>
